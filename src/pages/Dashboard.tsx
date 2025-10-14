@@ -172,7 +172,7 @@ const Dashboard = () => {
                   image={blog.coverImage}
                   content={blog.content}
                   description={blog.description}
-                  showActions={true} // Show Edit/Delete buttons
+                  showActions={true} 
                   onEdit={() => handleEdit(blog._id)}
                   onDelete={() => handleDelete(blog._id)}
                 />

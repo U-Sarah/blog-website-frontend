@@ -83,8 +83,8 @@ const BlogCard: React.FC<BlogCardProps> = ({
         {
           showActions && (
             <div className="flex gap-2 mt-4">
-              <button onClick={onEdit} className="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Edit</button>
-              <button onClick={onDelete} className="flex-1 bg-red-600 text-white py-2 rounded hover:bg-red-700">Delete</button>
+              <button onClick={onEdit} className="flex-1 bg-purple-300 text-white py-2 rounded hover:bg-purple-600">Edit</button>
+              <button onClick={onDelete} className="flex-1 bg-purple-600 text-white py-2 rounded hover:bg-purple-300">Delete</button>
             </div>
           )
         }
