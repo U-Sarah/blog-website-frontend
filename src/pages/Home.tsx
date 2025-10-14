@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import BlogList from "@/components/BlogList";
+import blog from "@/assets/blog.jpg"
 const Home = () => {
   const btnText = [
     {
@@ -19,7 +20,7 @@ const Home = () => {
     <div className="min-h-screen ">
       
       {/* header */}
-      <section className="bg-[url('./blog.jpg')] bg-center bg-cover  bg-no-repeat relative px-8 py-20">
+      <section className=" bg-center bg-cover  bg-no-repeat relative px-8 py-20" style={{backgroundImage: `url(${blog})`}}>
       <div className="absolute inset-0 bg-black/30 transition-all group-hover:bg-black/50 duration-500"></div>
         <div className="relative z-10 mx-auto max-w-7xl flex flex-col items-center justify-center text-center " >
           <h1 className="text-6xl font-bold text-center mt-10 text-white" data-aos="fade-left">

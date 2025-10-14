@@ -2,6 +2,7 @@ import { IoPhonePortraitOutline } from "react-icons/io5";
 import { MdOutlineMarkEmailUnread } from "react-icons/md";
 import { HiOutlineBuildingOffice } from "react-icons/hi2";
 import { useState } from "react";
+import bg1 from "@/assets/bg1.jpg"
 const Contact = () => {
   const contactForm = [
     {
@@ -71,7 +72,7 @@ const Contact = () => {
   };
   return (
     <section className="min-h-screen">
-      <div className="h-screen w-full relative bg-[url('./bg1.jpg')] bg-no-repeat bg-cover bg-center">
+      <div className="h-screen w-full relative  bg-no-repeat bg-cover bg-center" style={{backgroundImage: `url(${bg1})`}}>
         <div className="absolute inset-0 bg-black/50 hover:bg-black/70 transition-all"></div>
         <div className="max-w-6xl mx-auto absolute inset-0 flex flex-col justify-center items-center text-center">
           <div className="">

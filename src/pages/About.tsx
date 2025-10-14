@@ -1,4 +1,5 @@
 import { SlPeople } from "react-icons/sl";
+import about from "@/assets/about.jpg"
 
 import { FiBookOpen } from "react-icons/fi";
 
@@ -41,7 +42,7 @@ const About = () => {
   ];
   return (
     <div className="min-h-screen">
-      <section className="bg-[url('./about.jpg')] bg-cover  px-8 py-20">
+      <section className=" bg-cover  px-8 py-20" style={{backgroundImage: `url(${about})`}}>
         {/* <div className="absolute bg-black/30 inset-0"></div> */}
         <div
           className="mx-auto max-w-7xl flex flex-col items-center text-center"
