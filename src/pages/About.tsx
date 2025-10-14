@@ -1,5 +1,5 @@
 import { SlPeople } from "react-icons/sl";
-import about from "@/assets/about.jpg"
+import about from "@/assets/about.jpg";
 
 import { FiBookOpen } from "react-icons/fi";
 
@@ -42,7 +42,10 @@ const About = () => {
   ];
   return (
     <div className="min-h-screen">
-      <section className=" bg-cover  px-8 py-20" style={{backgroundImage: `url(${about})`}}>
+      <section
+        className=" bg-cover  px-8 py-20"
+        style={{ backgroundImage: `url(${about})` }}
+      >
         {/* <div className="absolute bg-black/30 inset-0"></div> */}
         <div
           className="mx-auto max-w-7xl flex flex-col items-center text-center"
@@ -69,25 +72,31 @@ const About = () => {
             data-aos="zoom-out-right"
           >
             <p>
-              BlogSpace was born from a simple idea: everyone has a story worth
-              telling. What started as a small personal blog has grown into a
-              vibrant community of writers, thinkers, and creators who share
-              their insights on technology, design, lifestyle, and everything in
-              between.
+              BlogSpace was born from a simple idea: the stories behind
+              innovation are just as important as the innovation itself. What
+              started as a small personal blog has grown into a vibrant
+              community of developers, designers, and thinkers who share their
+              deep insights on technology, digital trends, modern design
+              principles, and even the future of lifestyle and work.
             </p>
 
             <p>
               We believe in the power of authentic storytelling and the
-              importance of creating content that not only informs but also
-              inspires action. Our mission is to provide a platform where
-              diverse voices can be heard and meaningful conversations can
-              flourish.
+              importance of creating content that not only informs on the latest
+              tech breakthroughs but also inspires action across all fields. Our
+              mission is to provide a platform where diverse voices can be
+              heard, complex conversations about AI and gadgets can flourish,
+              and truly meaningful dialogue can bridge the gap between code and
+              culture.
             </p>
 
             <p>
-              Whether you're here to learn something new, find inspiration for
-              your next project, or simply enjoy a good read, we're committed to
-              delivering high-quality content that adds value to your day.
+              Whether you're here to learn something new about a programming
+              language, find inspiration for your next project, or simply enjoy
+              a thought-provoking read, we're committed to delivering
+              high-quality content that focuses primarily on technology but adds
+              undeniable value to your understanding of our interconnected,
+              rapidly changing world.
             </p>
           </div>
         </div>
