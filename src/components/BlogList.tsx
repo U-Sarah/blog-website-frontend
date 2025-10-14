@@ -26,6 +26,7 @@ const BlogList = () => {
   const [blogs, setBlogs] = useState<Blog[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedTopic, setSelectedTopic] = useState<string>("All");
+  const [visibleCount, setVisibleCount] = useState(isHomePage ? 3 : 6);
   const [availableTopics, setAvailableTopics] = useState<string[]>([]);
 
   const skeletonCount = isHomePage ? 3 : 11;
@@ -122,7 +123,6 @@ const BlogList = () => {
 
       {/* Blogs Grid */}
       <motion.div className="flex flex-wrap gap-6 justify-center lg:mt-[-20px]">
-  
         {loading &&
           Array.from({ length: skeletonCount }).map((_, index) => (
             <BlogCardSkeleton key={index} />
@@ -130,26 +130,38 @@ const BlogList = () => {
 
         {!loading &&
           blogs &&
-          blogs.map((blog: Blog) => (
-            <BlogCard
-              key={blog._id}
-              id={blog._id}
-              title={blog.title}
-              topic={blog.topic}
-              author={blog.author}
-              date={blog.publishDate}
-              image={blog.coverImage}
-              content={blog.content}
-              description={blog.description}
-            />
-          ))}
+          blogs
+            .slice(0, visibleCount)
+            .map((blog: Blog) => (
+              <BlogCard
+                key={blog._id}
+                id={blog._id}
+                title={blog.title}
+                topic={blog.topic}
+                author={blog.author}
+                date={blog.publishDate}
+                image={blog.coverImage}
+                content={blog.content}
+                description={blog.description}
+              />
+            ))}
 
-      
         {!loading && blogs && blogs.length === 0 && !searchQuery && (
           <div className="text-center py-12">
             <p className="text-gray-600 text-lg">
               No blogs found for this category.
             </p>
+          </div>
+        )}
+        {/* Load More Button */}
+        {!loading && blogs && visibleCount < blogs.length && (
+          <div className="w-full flex justify-center mt-4 mb-4">
+            <button
+              onClick={() => setVisibleCount((prev) => prev + 6)}
+              className="px-6 py-2  text-black border border-purple-600 cursor-pointer hover:bg-purple-700 transition"
+            >
+              Load More
+            </button>
           </div>
         )}
       </motion.div>
