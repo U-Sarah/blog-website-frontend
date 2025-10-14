@@ -229,12 +229,12 @@ const Contact = () => {
         className="min-h-screen w-full relative bg-no-repeat bg-cover bg-center"
         style={{ backgroundImage: `url(${bg1})` }}
       >
-        <div className="relative  bg-black/50 hover:bg-black/70 transition-all"></div>
+        <div className="absolute inset-0 bg-black/50 hover:bg-black/70 transition-all"></div>
         
         <div className="max-w-6xl mx-auto absolute inset-0 flex flex-col justify-center items-center text-center px-4">
           <div>
             <h1
-              className="text-white font-bold lg:text-6xl text-3xl mb-6"
+              className="text-white font-bold lg:text-6xl text-4xl mb-6"
               data-aos="fade-up"
             >
               GET IN TOUCH
@@ -245,7 +245,7 @@ const Contact = () => {
             >
               {contactForm.map((item, index) => (
                 <p
-                  className="flex gap-2 sm:gap-3 text-white tracking-wider text-sm sm:text-lg text-center"
+                  className="flex gap-2 sm:gap-3 text-white tracking-wider text-md font-semibold sm:text-lg text-center"
                   key={index}
                 >
                   {item.icon}: <span>{item.text}</span>
