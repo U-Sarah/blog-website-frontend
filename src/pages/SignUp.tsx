@@ -15,15 +15,19 @@ const SignUp = () => {
     e.preventDefault();
     setLoading(true);
 
+    const baseURL = import.meta.env.VITE_BASE_URL
+
     try {
-      const response = await axios.post("http://localhost:3000/user/signup", {
+      const response = await axios.post(`${baseURL}/user/signup`, {
         username,
         email,
         password,
       });
       localStorage.setItem("token", response.data.jwt);
       navigate("/");
-    } catch {
+      window.location.reload()
+    } catch(error: any) {
+      console.error("Signup error:", error.response?.data);
       setError("Sign up failed. Please check your credentials.");
     } finally {
       setLoading(false);
@@ -51,7 +55,7 @@ const SignUp = () => {
             className="border rounded-lg border-gray-400 w-full p-2"
           />
           <input
-            type="text"
+            type="email"
             placeholder="Email"
             required
             value={email}
@@ -69,7 +73,8 @@ const SignUp = () => {
 
           <button
             className="bg-purple-500 text-white p-2 rounded-xl w-[100px]"
-            onClick={() => navigate("/")}
+            // onClick={() => navigate("/")}
+            type="submit"
             disabled={loading}
           >
             {loading ? "Signing up ..." : "Sign Up"}

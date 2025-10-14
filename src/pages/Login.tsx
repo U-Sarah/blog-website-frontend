@@ -12,16 +12,22 @@ const Login: React.FC = () => {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
+    setError(null)
+
+    const baseURL = import.meta.env.VITE_BASE_URL
+    console.log("Attempting login with:", { email });
 
     try {
-     const response = await axios.post("http://localhost:3000/user/login", {email, password}) 
+     const response = await axios.post(`${baseURL}/user/login`, {email, password}) 
      const token = response.data.jwt
      localStorage.setItem("token", token)
     
      console.log("Login successful. Token saved:", response.data.token);
     //  redirecttohomepage
      navigate("/")
-    } catch {
+     window.location.reload()
+    } catch(error:any) {
+      console.error("Login error:", error.response?.data); 
       setError("Login failed. Please check your credentials.");
     } finally {
       setLoading(false)
@@ -44,7 +50,7 @@ const Login: React.FC = () => {
             Please, enter your credentials to login.
           </p>
           <input
-            type="text"
+            type="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -61,7 +67,9 @@ const Login: React.FC = () => {
           />
           <button
             className="bg-purple-500 text-white p-2 rounded-xl w-[100px]"
-            onClick={() => navigate("/")}
+            // onClick={() => navigate("/")}
+            type="submit"
+            disabled={loading}
           >
             {loading ? "Logging in ..." : "Login"}
           </button>
@@ -70,6 +78,7 @@ const Login: React.FC = () => {
             <button
               className="text-black text-sm"
               onClick={() => navigate("/signup")}
+              type="button"
             >
               <span className="text-purple-700 cursor-pointer">Register</span>
             </button>

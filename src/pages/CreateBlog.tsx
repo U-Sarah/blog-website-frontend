@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const CreateBlog = () => {
+  const navigate = useNavigate();
+
   const [title, setTitle] = useState("");
   const [topic, setTopic] = useState("");
   const [description, setDescription] = useState("");
@@ -13,6 +16,26 @@ const CreateBlog = () => {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
+
+  const [topics, setTopics] = useState<string[]>([]);
+  const [topicsLoading, setTopicsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTopics = async () => {
+      const baseURL = import.meta.env.VITE_BASE_URL;
+      try {
+        const response = await axios.get(`${baseURL}/blogs/topics`);
+        console.log("Topics response:", response.data);
+        setTopics(response.data);
+      } catch (error) {
+        console.error("Error  fetching topics:", error);
+        setTopics(["Technology", "Design", "Web Development", "Other"]);
+      } finally {
+        setTopicsLoading(false);
+      }
+    };
+    fetchTopics();
+  }, []);
 
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement>
@@ -28,6 +51,8 @@ const CreateBlog = () => {
       return;
     }
 
+    const baseURL = import.meta.env.VITE_BASE_URL;
+
     const blogData = {
       title,
       topic,
@@ -38,16 +63,13 @@ const CreateBlog = () => {
       coverImage: image,
     };
     try {
-      const response = await axios.post(
-        "http://localhost:3000/blogs/post",
-        blogData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await axios.post(`${baseURL}/blogs/post`, blogData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       console.log("Blog created:", response.data);
+      console.log("Blog has userId?", response.data.blog?.userId);
 
       setTitle("");
       setContent("");
@@ -86,7 +108,10 @@ const CreateBlog = () => {
               <p className="mb-4">{success}</p>
               <button
                 className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition"
-                onClick={() => setShowModal(false)}
+                onClick={() => {
+                  setShowModal(false);
+                  navigate("/dashboard");
+                }}
               >
                 Close
               </button>
@@ -103,13 +128,28 @@ const CreateBlog = () => {
           onChange={(e) => setTitle(e.target.value)}
           className="border border-gray-400 rounded-sm w-full p-2 focus:outline-none"
         />
-        <input
+        {/* topic dropdown */}
+        <select
+          value={topic}
+          onChange={(e) => setTopic(e.target.value)}
+          className="border border-gray-400 rounded-sm w-full p-2 focus:outline-none"
+        >
+          <option value="">
+            {topicsLoading ? "Loading topic" : "Select a topic"}
+          </option>
+          {topics.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+        {/* <input
           type="text"
           placeholder="Topic"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
           className="border border-gray-400 rounded-sm w-full p-2 focus:outline-none"
-        />
+        /> */}
         <textarea
           name="Decription"
           placeholder="Description"

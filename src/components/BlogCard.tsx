@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 
 interface BlogCardProps {
+  id: string;
   title: string;
   topic: string;
   author: string;
@@ -11,9 +12,13 @@ interface BlogCardProps {
   content: string;
   description: string;
   authorImage?: string; // optional
+  showActions?: boolean;
+  onEdit?: () => void;
+  onDelete?: () => void;
 }
 
 const BlogCard: React.FC<BlogCardProps> = ({
+  id,
   title,
   topic,
   author,
@@ -22,16 +27,20 @@ const BlogCard: React.FC<BlogCardProps> = ({
   content,
   description,
   authorImage,
+  showActions = false,
+  onEdit,
+  onDelete
 }) => {
   const navigate = useNavigate();
   const handleReadMore = () => {
-    navigate("/blogs/:id"); 
+    navigate(`/blogs/${id}`); 
   };
   return (
     <motion.div
-      className="w-full lg:max-w-[400px] max-w-[350px] bg-white shadow-md p-4 overflow-hidden hover:shadow-lg transition-all duration-300 "
+      className="relative w-full lg:max-w-[400px] max-w-[350px] bg-white shadow-md p-4 overflow-hidden hover:shadow-lg transition-all duration-300 "
       whileHover={{ scale: 1.05 }}
       style={{ originX: 1, originY: 1 }}
+      data-aos="fade-left"
     >
       {/* Blog Image */}
       <motion.img
@@ -48,13 +57,13 @@ const BlogCard: React.FC<BlogCardProps> = ({
         <p className="text-sm text-purple-600 font-medium ">{topic}</p>
         <h2 className="text-lg font-semibold text-black flex justify-between items-center mt-1">
           {title}
-          <span className="text-black">
-            <MdOutlineArrowOutward onClick={handleReadMore} />
+          <span className="text-black cursor-pointer hover:text-purple-600">
+            <MdOutlineArrowOutward onClick={handleReadMore}  />
           </span>
         </h2>
 
         <p className="text-sm text-gray-600 mt-2">{description}</p>
-        <p className=" text-ellipsis text-gray-500 w-[320px]">{content}</p>
+        <p className=" text-ellipsis line-clamp-3 text-gray-500 w-[320px]">{content}</p>
 
         <div className="flex items-center justify-between mt-auto pt-4">
           {/* Author Section */}
@@ -70,6 +79,15 @@ const BlogCard: React.FC<BlogCardProps> = ({
           </div>
           <span className="text-xs text-gray-500">{date}</span>
         </div>
+
+        {
+          showActions && (
+            <div className="flex gap-2 mt-4">
+              <button onClick={onEdit} className="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Edit</button>
+              <button onClick={onDelete} className="flex-1 bg-red-600 text-white py-2 rounded hover:bg-red-700">Delete</button>
+            </div>
+          )
+        }
       </div>
     </motion.div>
   );
